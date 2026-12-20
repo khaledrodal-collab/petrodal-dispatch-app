@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Petro-Dalka | Somalia Dispatch & Infrastructure</title>
+  <title>Petro-Dalka | Somalia Fuel, Dispatch & Infrastructure</title>
   <style>
     :root {
       --sky: #4189DD;
       --sky-dark: #1E5AA8;
+      --sky-soft: #EAF3FD;
       --navy: #0B192C;
       --bg: #F4F7FB;
       --card: #FFFFFF;
@@ -15,35 +16,62 @@
       --muted: #5A6B82;
       --border: #DCE5F2;
       --ok: #138A4B;
+      --ok-bg: #E3F3EA;
+      --warn: #B45309;
+      --warn-bg: #FEF3C7;
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 32px; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 40px; }
     header {
       background: linear-gradient(135deg, var(--sky-dark), var(--sky));
-      color: #fff; padding: 20px 16px 18px; position: sticky; top: 0; z-index: 10;
-      box-shadow: 0 2px 10px rgba(11, 25, 44, 0.15);
+      color: #fff; padding: 18px 16px 14px; position: sticky; top: 0; z-index: 20;
+      box-shadow: 0 2px 10px rgba(11, 25, 44, 0.16);
     }
     .brand { display: flex; align-items: center; justify-content: space-between; }
-    .brand h1 { margin: 0; font-size: 20px; letter-spacing: 0.5px; }
+    .brand h1 { margin: 0; font-size: 20px; letter-spacing: 0.6px; }
     .stars { letter-spacing: 4px; font-size: 16px; }
     .sub { margin: 4px 0 0; font-size: 12px; opacity: 0.92; }
-    .tabs { display: flex; gap: 8px; margin-top: 14px; }
+    .kpi-bar {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      margin-top: 12px; background: rgba(255,255,255,0.14); padding: 8px 10px; border-radius: 10px;
+    }
+    .kpi { text-align: center; }
+    .kpi strong { display: block; font-size: 14px; }
+    .kpi span { font-size: 10px; opacity: 0.9; }
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 12px; }
     .tab {
-      flex: 1; padding: 10px; border: 1px solid rgba(255,255,255,0.4);
+      padding: 9px 4px; border: 1px solid rgba(255,255,255,0.38);
       background: rgba(255,255,255,0.12); color: #fff; border-radius: 10px;
-      font-weight: 600; font-size: 13px; text-align: center; cursor: pointer;
+      font-weight: 600; font-size: 11.5px; text-align: center; cursor: pointer;
     }
     .tab.active { background: #fff; color: var(--sky-dark); border-color: #fff; }
-    main { padding: 16px; max-width: 540px; margin: 0 auto; }
+    main { padding: 14px; max-width: 560px; margin: 0 auto; }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(16,32,51,0.04);
+      padding: 15px; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(16,32,51,0.04);
     }
-    h2 { margin: 0 0 12px; font-size: 16px; color: var(--navy); }
+    h2 { margin: 0 0 10px; font-size: 16px; color: var(--navy); }
+    h3 { margin: 0 0 4px; font-size: 15px; color: var(--navy); }
+    p.desc { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); line-height: 1.4; }
     label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin: 10px 0 5px; }
     input, select, textarea {
       width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 10px;
       font-size: 14px; background: #FAFCFF; color: var(--text);
+    }
+    .product-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .tag {
+      background: var(--sky-soft); color: var(--sky-dark); font-size: 11px;
+      font-weight: 700; padding: 3px 8px; border-radius: 99px; white-space: nowrap;
+    }
+    .price-row {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);
+    }
+    .price { font-size: 16px; font-weight: 800; color: var(--navy); }
+    .price small { display: block; font-size: 11px; font-weight: 500; color: var(--muted); }
+    button.buy-btn {
+      padding: 10px 16px; border: none; border-radius: 10px;
+      background: var(--sky); color: #fff; font-size: 13.5px; font-weight: 700; cursor: pointer;
     }
     button.primary {
       width: 100%; margin-top: 14px; padding: 13px; border: none; border-radius: 10px;
@@ -53,15 +81,36 @@
       width: 100%; margin-top: 8px; padding: 11px; border: 1px solid var(--sky);
       border-radius: 10px; background: #fff; color: var(--sky-dark); font-size: 14px; font-weight: 600; cursor: pointer;
     }
+    .mini-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    .mini-btn {
+      padding: 6px 10px; font-size: 11.5px; font-weight: 600; border-radius: 8px;
+      border: 1px solid var(--border); background: #fff; color: var(--text); cursor: pointer;
+    }
+    .mini-btn.ok { border-color: #B7E4C7; color: var(--ok); background: var(--ok-bg); }
     .ticket {
       border-left: 4px solid var(--sky); padding: 10px 12px; background: #F8FBFF;
       border-radius: 8px; margin-top: 10px; font-size: 13px;
     }
     .badge {
-      display: inline-block; background: #E3F3EA; color: var(--ok);
+      display: inline-block; background: var(--ok-bg); color: var(--ok);
       font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px;
     }
-    .hidden { display: none; }
+    .badge.pending { background: var(--warn-bg); color: var(--warn); }
+    .spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .spec-box { background: #F8FBFF; border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+    .spec-box strong { display: block; font-size: 13px; color: var(--navy); }
+    .spec-box span { font-size: 11.5px; color: var(--muted); }
+    .hidden { display: none !important; }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(11,25,44,0.6); z-index: 50;
+      display: flex; align-items: flex-end; justify-content: center;
+    }
+    .modal {
+      background: #fff; width: 100%; max-width: 560px; border-radius: 18px 18px 0 0;
+      padding: 18px 16px 26px; max-height: 88vh; overflow-y: auto;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .close-x { background: #EEF3FA; border: none; border-radius: 8px; padding: 6px 10px; font-weight: 700; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -70,16 +119,85 @@
       <h1>PETRO-DALKA</h1>
       <span class="stars">★ ★ ★</span>
     </div>
-    <p class="sub">Somalia Retail Fueling, Bulk Diesel & Heavy Civil Works</p>
+    <p class="sub">Somalia Fuel Marketplace, Bulk Diesel & Civil Infrastructure</p>
+    <div class="kpi-bar">
+      <div class="kpi"><strong>20,000 L</strong><span>Standard Tanker</span></div>
+      <div class="kpi"><strong>3,000 m²</strong><span>4-Dispenser Hub</span></div>
+      <div class="kpi"><strong id="kpiOrders">0</strong><span>Saved Orders</span></div>
+    </div>
     <div class="tabs">
-      <div class="tab active" onclick="switchTab('dispatch', this)">20,000 L Dispatch</div>
-      <div class="tab" onclick="switchTab('tender', this)">Civil & Station Brief</div>
+      <div class="tab active" onclick="switchTab('buy', this)">Buy Fuel</div>
+      <div class="tab" onclick="switchTab('dispatch', this)">Dispatch</div>
+      <div class="tab" onclick="switchTab('hubs', this)">Hubs & Fleet</div>
+      <div class="tab" onclick="switchTab('tender', this)">Civil Brief</div>
     </div>
   </header>
 
   <main>
-    <!-- TAB 1: BULK DIESEL DISPATCH -->
-    <section id="tab-dispatch">
+    <section id="tab-buy">
+      <div class="card">
+        <div class="product-top">
+          <div>
+            <h3>Bulk Diesel — 20,000 L Tanker Lot</h3>
+            <p class="desc">Direct Port of Mogadishu dispatch to retail stations, telecom towers, and road contractors across Somalia.</p>
+          </div>
+          <span class="tag">Bulk Diesel</span>
+        </div>
+        <div class="price-row">
+          <div class="price">$16,800 <small>$0.84 / Liter • Delivered Mogadishu</small></div>
+          <button class="buy-btn" onclick="openCheckout('Bulk Diesel — 20,000 L Tanker Lot', 16800, 'Tanker Lot(s)')">Buy Now</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="product-top">
+          <div>
+            <h3>Half-Lot Bulk Diesel — 10,000 L</h3>
+            <p class="desc">Commercial generator & mid-size construction site replenishment with metered delivery receipt.</p>
+          </div>
+          <span class="tag">Commercial</span>
+        </div>
+        <div class="price-row">
+          <div class="price">$8,600 <small>$0.86 / Liter • Metered Drop</small></div>
+          <button class="buy-btn" onclick="openCheckout('Half-Lot Bulk Diesel — 10,000 L', 8600, 'Lot(s)')">Buy Now</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="product-top">
+          <div>
+            <h3>Petro-Dalka Fleet Fuel Card (1,000 L)</h3>
+            <p class="desc">Prepaid digital fuel allocation redeemable at Petro-Dalka 4-dispenser flagship stations.</p>
+          </div>
+          <span class="tag">Retail Hub</span>
+        </div>
+        <div class="price-row">
+          <div class="price">$920 <small>$0.92 / Liter • Diesel or Petrol</small></div>
+          <button class="buy-btn" onclick="openCheckout('Petro-Dalka Fleet Fuel Card (1,000 L)', 920, 'Card(s)')">Buy Card</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="product-top">
+          <div>
+            <h3>Heavy Machinery Hydraulic & Engine Drum (208 L)</h3>
+            <p class="desc">15W-40 CI-4 & ISO VG 46 lubricants formulated for Komatsu, Hamm, and Vögele road fleets.</p>
+          </div>
+          <span class="tag">Lubricants</span>
+        </div>
+        <div class="price-row">
+          <div class="price">$640 <small>208 L Sealed Steel Drum</small></div>
+          <button class="buy-btn" onclick="openCheckout('Heavy Machinery Lubricant Drum (208 L)', 640, 'Drum(s)')">Buy Drum</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>My Purchase Orders (<span id="orderCount">0</span>)</h2>
+        <div id="orderList"></div>
+      </div>
+    </section>
+
+    <section id="tab-dispatch" class="hidden">
       <div class="card">
         <h2>Log Tanker Load (Offline-Ready)</h2>
         <label>Origin Terminal</label>
@@ -95,7 +213,7 @@
         <input id="tanker" value="20,000 L — Tanker #" />
 
         <label>Driver Contact (+252)</label>
-        <input id="phone" type="tel" placeholder="+252 XX XXX XXXX" />
+        <input id="phone" type="tel" value="+252" />
 
         <button class="primary" onclick="saveDispatch()">Save Dispatch Ticket</button>
       </div>
@@ -106,7 +224,42 @@
       </div>
     </section>
 
-    <!-- TAB 2: CIVIL & MOBILITY HUB INQUIRY -->
+    <section id="tab-hubs" class="hidden">
+      <div class="card">
+        <div class="product-top">
+          <div>
+            <h3>Mogadishu Flagship Mobility Hub #1</h3>
+            <p class="desc">Standardized 3,000 m² (50m × 60m) forecourt blueprint with high-flow islands, C-store, and wash bay.</p>
+          </div>
+          <span class="tag">3,000 m²</span>
+        </div>
+        <div class="spec-grid">
+          <div class="spec-box"><strong>4 Dispensers</strong><span>8 High-Speed Nozzles</span></div>
+          <div class="spec-box"><strong>50m × 60m</strong><span>Tanker Turning Radius</span></div>
+          <div class="spec-box"><strong>C-Store & Wash</strong><span>24/7 Forecourt Retail</span></div>
+          <div class="spec-box"><strong>Somalia Only</strong><span>Domestic Corridor Grid</span></div>
+        </div>
+        <button class="primary" onclick="openCheckout('Turnkey Station Site Assessment & JV', 2500, 'Site Package')">Book Site Assessment ($2,500)</button>
+      </div>
+
+      <div class="card">
+        <div class="product-top">
+          <div>
+            <h3>Heavy Civil & Road Paving Division</h3>
+            <p class="desc">Turnkey earthworks, sub-base compaction, and hot-mix asphalt paving across Somalia corridors.</p>
+          </div>
+          <span class="tag">Civil Fleet</span>
+        </div>
+        <div class="spec-grid">
+          <div class="spec-box"><strong>Komatsu</strong><span>Excavators & Graders</span></div>
+          <div class="spec-box"><strong>Hamm</strong><span>Soil & Asphalt Rollers</span></div>
+          <div class="spec-box"><strong>Vögele</strong><span>Highway Pavers</span></div>
+          <div class="spec-box"><strong>Wet-Lease Ready</strong><span>With 20,000 L Fueling</span></div>
+        </div>
+        <button class="secondary" onclick="openCheckout('Civil Equipment Mobilization Deposit', 5000, 'Equipment Package')">Reserve Equipment Package</button>
+      </div>
+    </section>
+
     <section id="tab-tender" class="hidden">
       <div class="card">
         <h2>Generate Project / JV Brief</h2>
@@ -129,18 +282,134 @@
     </section>
   </main>
 
+  <div id="checkoutModal" class="modal-bg hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 style="margin:0;">Confirm Petro-Dalka Order</h2>
+        <button class="close-x" onclick="closeCheckout()">✕</button>
+      </div>
+      <p id="coItemName" style="font-weight:700;color:var(--sky-dark);margin:4px 0 10px;"></p>
+
+      <label>Quantity (<span id="coUnit">Units</span>)</label>
+      <input id="coQty" type="number" min="1" value="1" oninput="updateTotal()" />
+
+      <label>Buyer / Company Name</label>
+      <input id="coBuyer" placeholder="Company, Contractor, or Station Name" />
+
+      <label>Delivery Location in Somalia</label>
+      <input id="coLocation" placeholder="e.g., Mogadishu KM4 / Port Road / Afgooye" />
+
+      <label>Buyer Phone (+252)</label>
+      <input id="coPhone" type="tel" value="+252" />
+
+      <label>Payment Method</label>
+      <select id="coPay">
+        <option>EVC Plus / Sahal Mobile Money</option>
+        <option>Premier Bank / Dahabshiil Wire</option>
+        <option>Letter of Credit / Corporate Invoice</option>
+      </select>
+
+      <div class="card" style="margin-top:12px;background:#F8FBFF;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-weight:600;color:var(--muted);">Estimated Total (USD)</span>
+          <strong id="coTotal" style="font-size:20px;color:var(--navy);">$0</strong>
+        </div>
+      </div>
+
+      <button class="primary" onclick="submitOrder(true)">Place Order & Send on WhatsApp</button>
+      <button class="secondary" onclick="submitOrder(false)">Save Order Offline Only</button>
+    </div>
+  </div>
+
   <script>
-    const STORAGE_KEY = 'petrodalka_tickets_v1';
+    const TICKET_KEY = 'petrodalka_tickets_v1';
+    const ORDER_KEY = 'petrodalka_orders_v1';
+    const DISPATCH_WA = '25224810644';
+    let currentItem = { name: '', price: 0, unit: '' };
 
     function switchTab(name, el) {
       document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
       el.classList.add('active');
-      document.getElementById('tab-dispatch').classList.toggle('hidden', name !== 'dispatch');
-      document.getElementById('tab-tender').classList.toggle('hidden', name !== 'tender');
+      ['buy', 'dispatch', 'hubs', 'tender'].forEach(id => {
+        document.getElementById('tab-' + id).classList.toggle('hidden', id !== name);
+      });
     }
 
-    function getTickets() {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    function openCheckout(name, price, unit) {
+      currentItem = { name, price, unit };
+      document.getElementById('coItemName').textContent = name;
+      document.getElementById('coUnit').textContent = unit;
+      document.getElementById('coQty').value = 1;
+      updateTotal();
+      document.getElementById('checkoutModal').classList.remove('hidden');
+    }
+
+    function closeCheckout() {
+      document.getElementById('checkoutModal').classList.add('hidden');
+    }
+
+    function updateTotal() {
+      const qty = Math.max(1, parseInt(document.getElementById('coQty').value || '1', 10));
+      const total = qty * currentItem.price;
+      document.getElementById('coTotal').textContent = '$' + total.toLocaleString();
+    }
+
+    function getOrders() { return JSON.parse(localStorage.getItem(ORDER_KEY) || '[]'); }
+    function getTickets() { return JSON.parse(localStorage.getItem(TICKET_KEY) || '[]'); }
+
+    function submitOrder(sendWa) {
+      const qty = Math.max(1, parseInt(document.getElementById('coQty').value || '1', 10));
+      const buyer = document.getElementById('coBuyer').value.trim();
+      const location = document.getElementById('coLocation').value.trim();
+      const phone = document.getElementById('coPhone').value.trim();
+      const pay = document.getElementById('coPay').value;
+      if (!buyer || !location) { alert('Enter buyer name and delivery location in Somalia.'); return; }
+
+      const total = qty * currentItem.price;
+      const order = {
+        id: 'ORD-' + Date.now().toString().slice(-6),
+        item: currentItem.name,
+        qty, total, buyer, location, phone, pay,
+        time: new Date().toLocaleString()
+      };
+      const orders = getOrders();
+      orders.unshift(order);
+      localStorage.setItem(ORDER_KEY, JSON.stringify(orders));
+      renderOrders();
+      closeCheckout();
+
+      if (sendWa) {
+        const msg = encodeURIComponent(
+          `PETRO-DALKA ORDER ${order.id}\n` +
+          `Product: ${order.item} (x${order.qty})\n` +
+          `Total: $${order.total.toLocaleString()} USD\n` +
+          `Buyer: ${order.buyer} (${order.phone})\n` +
+          `Delivery: ${order.location}, Somalia\n` +
+          `Payment: ${order.pay}`
+        );
+        window.open(`https://wa.me/${DISPATCH_WA}?text=${msg}`, '_blank');
+      }
+    }
+
+    function renderOrders() {
+      const orders = getOrders();
+      document.getElementById('orderCount').textContent = orders.length;
+      document.getElementById('kpiOrders').textContent = orders.length;
+      const box = document.getElementById('orderList');
+      if (!orders.length) {
+        box.innerHTML = '<p class="desc" style="margin:0;">Tap any Buy button above to log a fuel or equipment order.</p>';
+        return;
+      }
+      box.innerHTML = orders.map(o => `
+        <div class="ticket">
+          <div style="display:flex;justify-content:space-between;">
+            <strong>${o.id} • $${o.total.toLocaleString()}</strong>
+            <span class="badge">${o.pay.split(' ')[0]}</span>
+          </div>
+          <div style="margin-top:4px;"><strong>${o.item}</strong> (x${o.qty})</div>
+          <div style="color:#5A6B82;font-size:12px;margin-top:3px;">${o.buyer} → ${o.location} • ${o.time}</div>
+        </div>
+      `).join('');
     }
 
     function saveDispatch() {
@@ -154,11 +423,28 @@
       tickets.unshift({
         id: 'PD-' + Date.now().toString().slice(-6),
         origin, dest, tanker, phone,
+        status: 'In Transit',
         time: new Date().toLocaleString()
       });
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(tickets));
+      localStorage.setItem(TICKET_KEY, JSON.stringify(tickets));
       document.getElementById('dest').value = '';
       renderTickets();
+    }
+
+    function markDelivered(idx) {
+      const tickets = getTickets();
+      tickets[idx].status = 'Delivered';
+      localStorage.setItem(TICKET_KEY, JSON.stringify(tickets));
+      renderTickets();
+    }
+
+    function shareTicket(idx) {
+      const t = getTickets()[idx];
+      const msg = encodeURIComponent(
+        `PETRO-DALKA DISPATCH ${t.id} [${t.status || 'Saved'}]\n` +
+        `Load: ${t.tanker}\nRoute: ${t.origin} -> ${t.dest}\nDriver: ${t.phone}\nTime: ${t.time}`
+      );
+      window.open(`https://wa.me/?text=${msg}`, '_blank');
     }
 
     function renderTickets() {
@@ -166,17 +452,21 @@
       document.getElementById('count').textContent = tickets.length;
       const list = document.getElementById('ticketList');
       if (!tickets.length) {
-        list.innerHTML = '<p style="color:#5A6B82;font-size:13px;margin:0;">No tickets logged yet. Works offline in the field.</p>';
+        list.innerHTML = '<p class="desc" style="margin:0;">No tickets logged yet. Works offline in the field.</p>';
         return;
       }
-      list.innerHTML = tickets.map(t => `
+      list.innerHTML = tickets.map((t, i) => `
         <div class="ticket">
           <div style="display:flex;justify-content:space-between;">
             <strong>${t.id} • ${t.tanker}</strong>
-            <span class="badge">Saved Locally</span>
+            <span class="badge ${t.status === 'Delivered' ? '' : 'pending'}">${t.status || 'Saved Locally'}</span>
           </div>
           <div style="margin-top:4px;">${t.origin} → <strong>${t.dest}</strong></div>
           <div style="color:#5A6B82;font-size:12px;margin-top:3px;">${t.phone || 'No phone'} • ${t.time}</div>
+          <div class="mini-actions">
+            ${t.status !== 'Delivered' ? `<button class="mini-btn ok" onclick="markDelivered(${i})">✓ Mark Delivered</button>` : ''}
+            <button class="mini-btn" onclick="shareTicket(${i})">WhatsApp Receipt</button>
+          </div>
         </div>
       `).join('');
     }
@@ -194,8 +484,7 @@
     }
 
     function shareWhatsApp() {
-      const text = encodeURIComponent(buildBriefText());
-      window.open(`https://wa.me/?text=${text}`, '_blank');
+      window.open(`https://wa.me/${DISPATCH_WA}?text=${encodeURIComponent(buildBriefText())}`, '_blank');
     }
 
     function copyBrief() {
@@ -203,6 +492,7 @@
       alert('Petro-Dalka brief copied to clipboard.');
     }
 
+    renderOrders();
     renderTickets();
   </script>
 </body>
