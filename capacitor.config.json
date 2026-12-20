@@ -1,0 +1,8 @@
+{
+  "appId": "com.petrodalenergy.app",
+  "appName": "Petro-Dalka",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
