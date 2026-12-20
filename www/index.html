@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Petro-Dalka | Somalia Dispatch & Infrastructure</title>
+  <style>
+    :root {
+      --sky: #4189DD;
+      --sky-dark: #1E5AA8;
+      --navy: #0B192C;
+      --bg: #F4F7FB;
+      --card: #FFFFFF;
+      --text: #102033;
+      --muted: #5A6B82;
+      --border: #DCE5F2;
+      --ok: #138A4B;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 32px; }
+    header {
+      background: linear-gradient(135deg, var(--sky-dark), var(--sky));
+      color: #fff; padding: 20px 16px 18px; position: sticky; top: 0; z-index: 10;
+      box-shadow: 0 2px 10px rgba(11, 25, 44, 0.15);
+    }
+    .brand { display: flex; align-items: center; justify-content: space-between; }
+    .brand h1 { margin: 0; font-size: 20px; letter-spacing: 0.5px; }
+    .stars { letter-spacing: 4px; font-size: 16px; }
+    .sub { margin: 4px 0 0; font-size: 12px; opacity: 0.92; }
+    .tabs { display: flex; gap: 8px; margin-top: 14px; }
+    .tab {
+      flex: 1; padding: 10px; border: 1px solid rgba(255,255,255,0.4);
+      background: rgba(255,255,255,0.12); color: #fff; border-radius: 10px;
+      font-weight: 600; font-size: 13px; text-align: center; cursor: pointer;
+    }
+    .tab.active { background: #fff; color: var(--sky-dark); border-color: #fff; }
+    main { padding: 16px; max-width: 540px; margin: 0 auto; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(16,32,51,0.04);
+    }
+    h2 { margin: 0 0 12px; font-size: 16px; color: var(--navy); }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin: 10px 0 5px; }
+    input, select, textarea {
+      width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 10px;
+      font-size: 14px; background: #FAFCFF; color: var(--text);
+    }
+    button.primary {
+      width: 100%; margin-top: 14px; padding: 13px; border: none; border-radius: 10px;
+      background: var(--sky); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer;
+    }
+    button.secondary {
+      width: 100%; margin-top: 8px; padding: 11px; border: 1px solid var(--sky);
+      border-radius: 10px; background: #fff; color: var(--sky-dark); font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    .ticket {
+      border-left: 4px solid var(--sky); padding: 10px 12px; background: #F8FBFF;
+      border-radius: 8px; margin-top: 10px; font-size: 13px;
+    }
+    .badge {
+      display: inline-block; background: #E3F3EA; color: var(--ok);
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>PETRO-DALKA</h1>
+      <span class="stars">★ ★ ★</span>
+    </div>
+    <p class="sub">Somalia Retail Fueling, Bulk Diesel & Heavy Civil Works</p>
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab('dispatch', this)">20,000 L Dispatch</div>
+      <div class="tab" onclick="switchTab('tender', this)">Civil & Station Brief</div>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: BULK DIESEL DISPATCH -->
+    <section id="tab-dispatch">
+      <div class="card">
+        <h2>Log Tanker Load (Offline-Ready)</h2>
+        <label>Origin Terminal</label>
+        <select id="origin">
+          <option>Port of Mogadishu Depot</option>
+          <option>Mogadishu Central Storage</option>
+        </select>
+
+        <label>Destination / Corridor</label>
+        <input id="dest" placeholder="e.g., Mogadishu Flagship Hub #1 / Afgooye Corridor" />
+
+        <label>Tanker Plate & Volume (Liters)</label>
+        <input id="tanker" value="20,000 L — Tanker #" />
+
+        <label>Driver Contact (+252)</label>
+        <input id="phone" type="tel" placeholder="+252 XX XXX XXXX" />
+
+        <button class="primary" onclick="saveDispatch()">Save Dispatch Ticket</button>
+      </div>
+
+      <div class="card">
+        <h2>Saved Field Tickets (<span id="count">0</span>)</h2>
+        <div id="ticketList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CIVIL & MOBILITY HUB INQUIRY -->
+    <section id="tab-tender" class="hidden">
+      <div class="card">
+        <h2>Generate Project / JV Brief</h2>
+        <label>Division Scope</label>
+        <select id="scope">
+          <option>Heavy Civil Road Construction (Komatsu / Hamm / Vögele)</option>
+          <option>Flagship 3,000 m² (50m × 60m) 4-Dispenser Mobility Hub</option>
+          <option>Bulk Diesel Supply for Active Road Contractors (20,000 L Lots)</option>
+        </select>
+
+        <label>Organization / Partner Name</label>
+        <input id="org" placeholder="Ministry, Donor Program, or JV Partner" />
+
+        <label>Corridor / Site Notes</label>
+        <textarea id="notes" rows="3" placeholder="Location in Somalia, estimated km or fuel volume..."></textarea>
+
+        <button class="primary" onclick="shareWhatsApp()">Send Brief via WhatsApp</button>
+        <button class="secondary" onclick="copyBrief()">Copy Brief Text</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'petrodalka_tickets_v1';
+
+    function switchTab(name, el) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('tab-dispatch').classList.toggle('hidden', name !== 'dispatch');
+      document.getElementById('tab-tender').classList.toggle('hidden', name !== 'tender');
+    }
+
+    function getTickets() {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    }
+
+    function saveDispatch() {
+      const origin = document.getElementById('origin').value;
+      const dest = document.getElementById('dest').value.trim();
+      const tanker = document.getElementById('tanker').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      if (!dest) { alert('Enter a destination or corridor.'); return; }
+
+      const tickets = getTickets();
+      tickets.unshift({
+        id: 'PD-' + Date.now().toString().slice(-6),
+        origin, dest, tanker, phone,
+        time: new Date().toLocaleString()
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tickets));
+      document.getElementById('dest').value = '';
+      renderTickets();
+    }
+
+    function renderTickets() {
+      const tickets = getTickets();
+      document.getElementById('count').textContent = tickets.length;
+      const list = document.getElementById('ticketList');
+      if (!tickets.length) {
+        list.innerHTML = '<p style="color:#5A6B82;font-size:13px;margin:0;">No tickets logged yet. Works offline in the field.</p>';
+        return;
+      }
+      list.innerHTML = tickets.map(t => `
+        <div class="ticket">
+          <div style="display:flex;justify-content:space-between;">
+            <strong>${t.id} • ${t.tanker}</strong>
+            <span class="badge">Saved Locally</span>
+          </div>
+          <div style="margin-top:4px;">${t.origin} → <strong>${t.dest}</strong></div>
+          <div style="color:#5A6B82;font-size:12px;margin-top:3px;">${t.phone || 'No phone'} • ${t.time}</div>
+        </div>
+      `).join('');
+    }
+
+    function buildBriefText() {
+      const scope = document.getElementById('scope').value;
+      const org = document.getElementById('org').value || 'Prospective Partner';
+      const notes = document.getElementById('notes').value || 'Mogadishu / Somalia Corridor';
+      return `PETRO-DALKA (PETRODAL ENERGY) — SOMALIA PROJECT BRIEF\n` +
+             `Partner: ${org}\n` +
+             `Scope: ${scope}\n` +
+             `Specs: 3,000 m² (50m x 60m) 4-Dispenser Mobility Hubs | Komatsu, Hamm & Vögele Civil Fleet\n` +
+             `Corridor / Notes: ${notes}\n` +
+             `Email: info@petrodalenergy.com`;
+    }
+
+    function shareWhatsApp() {
+      const text = encodeURIComponent(buildBriefText());
+      window.open(`https://wa.me/?text=${text}`, '_blank');
+    }
+
+    function copyBrief() {
+      navigator.clipboard.writeText(buildBriefText());
+      alert('Petro-Dalka brief copied to clipboard.');
+    }
+
+    renderTickets();
+  </script>
+</body>
+</html>
