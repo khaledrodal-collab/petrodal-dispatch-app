@@ -1,0 +1,13 @@
+{
+  "name": "petro-dalka-dispatch",
+  "version": "1.0.0",
+  "description": "Petro-Dalka Somalia Fuel Dispatch & Civil Tender App",
+  "scripts": {
+    "cap:sync": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/core": "^6.0.0"
+  }
+}
